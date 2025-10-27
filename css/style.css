@@ -1,0 +1,628 @@
+/* ========================================
+   iOS Black Theme - Reset & Base Styles
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* iOS Colors */
+    --ios-black: #000000;
+    --ios-dark-gray: #1C1C1E;
+    --ios-gray: #2C2C2E;
+    --ios-light-gray: #3A3A3C;
+    --ios-separator: #38383A;
+    --ios-white: #FFFFFF;
+    --ios-label: #FFFFFF;
+    --ios-secondary-label: #98989F;
+    --ios-tertiary-label: #48484A;
+    
+    /* iOS System Colors */
+    --ios-blue: #0A84FF;
+    --ios-green: #32D74B;
+    --ios-green2: #30D158;
+    --ios-orange: #FF9F0A;
+    --ios-red: #FF453A;
+    --ios-yellow: #FFD60A;
+    --ios-pink: #FF375F;
+    --ios-purple: #BF5AF2;
+    --ios-teal: #64D2FF;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(28, 28, 30, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    
+    /* Typography */
+    --font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--ios-black);
+    color: var(--ios-label);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   Status Bar
+   ======================================== */
+
+.status-bar {
+    height: 44px;
+    background: var(--ios-black);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+
+.header {
+    background: var(--ios-black);
+    padding: 16px 0 24px;
+    position: sticky;
+    top: 44px;
+    z-index: 999;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid var(--ios-separator);
+}
+
+.header-title {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+.header-subtitle {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--ios-secondary-label);
+}
+
+/* ========================================
+   Container
+   ======================================== */
+
+.container {
+    max-width: 428px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========================================
+   Card Base Styles
+   ======================================== */
+
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--glass-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:active {
+    transform: scale(0.98);
+}
+
+/* ========================================
+   Toggle Card (Daylight Saving)
+   ======================================== */
+
+.toggle-card {
+    margin-top: 20px;
+}
+
+.toggle-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.toggle-info {
+    flex: 1;
+}
+
+.toggle-label {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.toggle-desc {
+    font-size: 13px;
+    color: var(--ios-secondary-label);
+}
+
+/* iOS Style Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 51px;
+    height: 31px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--ios-light-gray);
+    transition: 0.3s;
+    border-radius: 31px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 27px;
+    width: 27px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background-color: var(--ios-green);
+}
+
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(20px);
+}
+
+.toggle-times {
+    display: flex;
+    gap: 8px;
+}
+
+.time-badge {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--ios-gray);
+    color: var(--ios-secondary-label);
+    transition: all 0.3s ease;
+}
+
+.time-badge.active {
+    background: var(--ios-purple);
+    color: var(--ios-white);
+    transform: scale(1.02);
+}
+
+/* ========================================
+   Clock Card
+   ======================================== */
+
+.clock-card {
+    padding: 24px 20px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.clock-header {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.clock-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(10, 132, 255, 0.15);
+    border: 1px solid rgba(10, 132, 255, 0.3);
+    border-radius: 12px;
+    color: var(--ios-blue);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.clock-badge svg {
+    color: var(--ios-blue);
+}
+
+.clock-info {
+    font-size: 13px;
+    color: var(--ios-secondary-label);
+    font-weight: 500;
+}
+
+.clock-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 420px;
+}
+
+#clockCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+}
+
+.clock-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ios-secondary-label);
+}
+
+.legend-dot {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ios-label);
+    width: 20px;
+    text-align: center;
+}
+
+.legend-text {
+    font-weight: 500;
+}
+
+.current-time {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--ios-label);
+    font-variant-numeric: tabular-nums;
+    margin-top: 4px;
+}
+
+/* 모바일 최적화 */
+@media (max-width: 480px) {
+    .clock-card {
+        padding: 20px 16px 28px;
+    }
+    
+    .clock-header {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    
+    .clock-badge {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+    
+    .clock-info {
+        font-size: 12px;
+    }
+    
+    .clock-legend {
+        gap: 12px;
+    }
+    
+    .legend-item {
+        font-size: 11px;
+    }
+    
+    .current-time {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 380px) {
+    .clock-card {
+        padding: 16px 12px 24px;
+    }
+    
+    .clock-legend {
+        gap: 8px;
+    }
+    
+    .legend-item {
+        font-size: 10px;
+    }
+    
+    .current-time {
+        font-size: 22px;
+    }
+}
+
+/* ========================================
+   Status Card
+   ======================================== */
+
+.status-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+}
+
+.status-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.status-info {
+    flex: 1;
+}
+
+.status-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.status-desc {
+    font-size: 15px;
+    color: var(--ios-secondary-label);
+    line-height: 1.4;
+}
+
+/* ========================================
+   Section Title
+   ======================================== */
+
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 32px 0 16px;
+    letter-spacing: -0.3px;
+}
+
+/* ========================================
+   Accordion Cards
+   ======================================== */
+
+.accordion-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid var(--glass-border);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.accordion-card:active {
+    transform: scale(0.98);
+}
+
+.accordion-card.success {
+    border-color: rgba(50, 215, 75, 0.3);
+}
+
+.accordion-card.danger {
+    border-color: rgba(255, 69, 58, 0.3);
+}
+
+.accordion-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.accordion-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ios-gray);
+    border-radius: 12px;
+}
+
+.accordion-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.accordion-title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.accordion-time {
+    font-size: 15px;
+    color: var(--ios-secondary-label);
+    font-variant-numeric: tabular-nums;
+}
+
+.accordion-arrow {
+    color: var(--ios-secondary-label);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.accordion-card.active .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+/* Accordion Content */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 16px;
+}
+
+.accordion-card.active .accordion-content {
+    max-height: 2000px;
+    padding: 0 16px 16px;
+}
+
+.detail-section {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 0.5px solid var(--ios-separator);
+}
+
+.detail-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.detail-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ios-secondary-label);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.detail-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ios-label);
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.footer {
+    margin-top: 48px;
+    padding: 32px 0;
+    border-top: 0.5px solid var(--ios-separator);
+}
+
+.footer-text {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ios-tertiary-label);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 428px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .header-title {
+        font-size: 28px;
+    }
+    
+    .current-time {
+        font-size: 24px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 600px;
+    }
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease;
+}
+
+.accordion-card {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Stagger animation for cards */
+.accordion-card:nth-child(1) { animation-delay: 0.05s; }
+.accordion-card:nth-child(2) { animation-delay: 0.1s; }
+.accordion-card:nth-child(3) { animation-delay: 0.15s; }
+.accordion-card:nth-child(4) { animation-delay: 0.2s; }
+.accordion-card:nth-child(5) { animation-delay: 0.25s; }
+.accordion-card:nth-child(6) { animation-delay: 0.3s; }
+.accordion-card:nth-child(7) { animation-delay: 0.35s; }
+
+/* ========================================
+   Touch Optimization
+   ======================================== */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+button, .accordion-header, .toggle-switch {
+    touch-action: manipulation;
+}

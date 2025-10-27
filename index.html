@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>미국 주식시장 시간표</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Status Bar -->
+    <div class="status-bar"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="header-title">미국 주식시장 시간표</h1>
+            <p class="header-subtitle">한국 시간 기준 (KST)</p>
+        </div>
+    </header>
+
+    <!-- Daylight Saving Toggle -->
+    <div class="container">
+        <div class="card toggle-card">
+            <div class="toggle-section">
+                <div class="toggle-info">
+                    <div class="toggle-label">섬머타임 설정</div>
+                    <div class="toggle-desc" id="toggleDesc">표준시 (EST) 적용 중</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="daylightToggle">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="toggle-times">
+                <div class="time-badge active" id="estBadge">EST (11월~3월)</div>
+                <div class="time-badge" id="edtBadge">EDT (3월~11월)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clock Section -->
+    <div class="container">
+        <div class="card clock-card">
+            <div class="clock-header">
+                <div class="clock-badge">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M8 4V8L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>24시간 시계</span>
+                </div>
+                <div class="clock-info">한 바퀴 = 하루 전체</div>
+            </div>
+            <div class="clock-wrapper">
+                <canvas id="clockCanvas"></canvas>
+                <div class="clock-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot top">↑</span>
+                        <span class="legend-text">0시 (자정)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot right">→</span>
+                        <span class="legend-text">6시 (오전)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot bottom">↓</span>
+                        <span class="legend-text">12시 (정오)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot left">←</span>
+                        <span class="legend-text">18시 (저녁)</span>
+                    </div>
+                </div>
+                <div class="current-time" id="currentTime">--:--:--</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Status -->
+    <div class="container">
+        <div class="card status-card">
+            <div class="status-icon" id="statusIcon">🔵</div>
+            <div class="status-info">
+                <div class="status-title" id="statusTitle">현재 시장 상태</div>
+                <div class="status-desc" id="statusDesc">데이터 로딩 중...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time Zones (Accordion) -->
+    <div class="container">
+        <h2 class="section-title">주요 시간대</h2>
+        
+        <!-- 유럽 시장 개장 -->
+        <div class="accordion-card" data-zone="europe">
+            <div class="accordion-header">
+                <div class="accordion-icon">🇪🇺</div>
+                <div class="accordion-info">
+                    <div class="accordion-title">유럽 시장 개장</div>
+                    <div class="accordion-time" id="time-europe">17:00 KST</div>
+                </div>
+                <div class="accordion-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="detail-section">
+                    <div class="detail-label">특징</div>
+                    <div class="detail-text">유럽 주요 시장(영국, 독일 등)이 개장하며, 유럽 기관 자금 유입이 미국 선물 시장 및 매크로 심리에 영향을 미치기 시작합니다.</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">투자 팁</div>
+                    <div class="detail-text">• 유럽 증시 흐름 확인<br>• FTSE 100, DAX 지수 모니터링<br>• 선물 시장 반응 관찰</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">주의사항</div>
+                    <div class="detail-text">아직 미국 정규장 전이므로 거래량이 적어 변동성이 제한적일 수 있습니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 프리장 개시 -->
+        <div class="accordion-card" data-zone="premarket">
+            <div class="accordion-header">
+                <div class="accordion-icon">🌅</div>
+                <div class="accordion-info">
+                    <div class="accordion-title">프리장 개시</div>
+                    <div class="accordion-time" id="time-premarket">18:00 KST</div>
+                </div>
+                <div class="accordion-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="detail-section">
+                    <div class="detail-label">특징</div>
+                    <div class="detail-text">한국 투자자들이 활발하게 거래하는 시간대입니다. 정규장 개장 전 거래량이 증가하며, 시장의 분위기를 미리 파악할 수 있습니다.</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">투자 팁</div>
+                    <div class="detail-text">• 기업 실적 발표 체크<br>• 야간 뉴스 및 공시 확인<br>• 갭 상승/하락 종목 모니터링<br>• 진입 시점 분석</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">주의사항</div>
+                    <div class="detail-text">프리장 거래량이 적어 스프레드가 넓을 수 있으며, 가격 변동이 과장될 수 있습니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 경제 지표 발표 -->
+        <div class="accordion-card danger" data-zone="indicators">
+            <div class="accordion-header">
+                <div class="accordion-icon">⚠️</div>
+                <div class="accordion-info">
+                    <div class="accordion-title">주요 경제 지표 발표</div>
+                    <div class="accordion-time" id="time-indicators">22:30 KST</div>
+                </div>
+                <div class="accordion-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="detail-section">
+                    <div class="detail-label">특징</div>
+                    <div class="detail-text">최대 변동성 구간. 고용, 물가(CPI), GDP 등 당일 시장의 방향을 결정하는 핵심 지표 발표가 집중됩니다.</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">주요 지표</div>
+                    <div class="detail-text">• 비농업 고용지수 (NFP)<br>• 소비자물가지수 (CPI)<br>• 생산자물가지수 (PPI)<br>• 소매판매<br>• 실업수당 청구</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">투자 팁</div>
+                    <div class="detail-text">• 발표 전 포지션 축소 고려<br>• 스탑로스 설정 필수<br>• 예상치와 실제 결과 비교<br>• 시장 반응 관찰 후 진입</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">⚠️ 주의사항</div>
+                    <div class="detail-text">급격한 가격 변동으로 슬리피지 발생 가능. 초보자는 관망 권장. 레버리지 사용 시 청산 위험 주의!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 정규장 개장 -->
+        <div class="accordion-card success" data-zone="regular">
+            <div class="accordion-header">
+                <div class="accordion-icon">📈</div>
+                <div class="accordion-info">
+                    <div class="accordion-title">미국 정규장 개장</div>
+                    <div class="accordion-time" id="time-regular">23:30 KST</div>
+                </div>
+                <div class="accordion-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="detail-section">
+                    <div class="detail-label">특징</div>
+                    <div class="detail-text">가장 큰 유동성 공급. NYSE, NASDAQ 본장 개장 시간입니다. 미국 기관 및 개인 투자자들이 본격적으로 매매를 시작합니다.</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">투자 팁</div>
+                    <div class="detail-text">• 개장 첫 30분은 관망 (변동성 큼)<br>• 주요 지수(S&P500, 나스닥) 방향성 확인<br>• 거래량과 가격 움직임 분석<br>• 데이트레이딩 최적 시간대</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">시간대별 전략</div>
+                    <div class="detail-text">• 23:30~00:00: 변동성 큼, 관망<br>• 00:00~01:30: 추세 확립, 진입 고려<br>• 01:30~02:00: 유럽 폐장 영향 주의</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">주의사항</div>
+                    <div class="detail-text">개장 직후 급등락 가능. 시장가 주문보다는 지정가 주문 권장.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 유럽 폐장 / 버거타임 -->
+        <div class="accordion-card" data-zone="burger">
+            <div class="accordion-header">
+                <div class="accordion-icon">🍔</div>
+                <div class="accordion-info">
+                    <div class="accordion-title">유럽 폐장 · 버거타임</div>
+                    <div class="accordion-time" id="time-burger">02:00 KST</div>
+                </div>
+                <div class="accordion-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="detail-section">
+                    <div class="detail-label">특징</div>
+                    <div class="detail-text">유럽 주요 시장이 문을 닫으면서 유동성이 일시적으로 감소합니다. 미국 동부 시간 점심시간(12시~1시)으로, 트레이더들의 휴식 시간입니다.</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">시장 특성</div>
+                    <div class="detail-text">• 거래량 일시적 감소<br>• 횡보 또는 소폭 조정 가능<br>• 점심 후 추세 전환 가능성<br>• 포지션 재정비 시간대</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">투자 팁</div>
+                    <div class="detail-text">• 급한 매매 지양<br>• 오전 포지션 점검<br>• 오후 전략 수립<br>• 휴식 및 재충전</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">주의사항</div>
+                    <div class="detail-text">버거타임 이후 오후장에서 추세가 전환되거나 가속화되는 경우가 많으므로, 14시(EST 오후 2시) 이후 움직임을 주시하세요.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 파워 아워 -->
+        <div class="accordion-card danger" data-zone="power">
+            <div class="accordion-header">
+                <div class="accordion-icon">🔥</div>
+                <div class="accordion-info">
+                    <div class="accordion-title">파워 아워</div>
+                    <div class="accordion-time" id="time-power">04:00 KST ~</div>
+                </div>
+                <div class="accordion-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="detail-section">
+                    <div class="detail-label">특징</div>
+                    <div class="detail-text">변동성 최고조. 정규장 마감 1~2시간 전으로, 대규모 펀드 자금의 포지션 정리 및 재조정이 몰리면서 변동성과 거래량이 폭발적으로 증가합니다.</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">시장 특성</div>
+                    <div class="detail-text">• 하루 중 최대 거래량<br>• 급등락 빈번 발생<br>• 기관 자금 대량 유입/이탈<br>• 종가 매매 집중<br>• ETF 리밸런싱</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">투자 팁</div>
+                    <div class="detail-text">• 단타 매매 기회 포착<br>• 데이 포지션 정리<br>• 스윙 포지션 진입 고려<br>• MOC(Market On Close) 주문 활용<br>• 익절/손절 철저히</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">⚠️ 주의사항</div>
+                    <div class="detail-text">가장 위험하고 기회가 많은 시간대. 초보자는 포지션 축소 권장. 종가 직전 5분은 극도의 변동성!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 정규장 폐장 -->
+        <div class="accordion-card" data-zone="close">
+            <div class="accordion-header">
+                <div class="accordion-icon">🌙</div>
+                <div class="accordion-info">
+                    <div class="accordion-title">정규장 폐장</div>
+                    <div class="accordion-time" id="time-close">06:00 KST</div>
+                </div>
+                <div class="accordion-arrow">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <div class="detail-section">
+                    <div class="detail-label">특징</div>
+                    <div class="detail-text">정규장 거래 마감. 종가가 확정되고 애프터마켓 거래가 시작됩니다.</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">폐장 후 할 일</div>
+                    <div class="detail-text">• 오늘 매매 복기<br>• 수익/손실 분석<br>• 내일 전략 수립<br>• 경제 일정 확인<br>• 애프터마켓 모니터링</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">애프터마켓</div>
+                    <div class="detail-text">06:00~09:00까지 애프터마켓 거래 가능. 실적 발표 등 중요 뉴스 발생 시 급등락 가능.</div>
+                </div>
+                <div class="detail-section">
+                    <div class="detail-label">주의사항</div>
+                    <div class="detail-text">애프터마켓은 유동성이 매우 낮아 스프레드가 넓고 체결이 어려울 수 있습니다. 긴급한 경우가 아니면 다음날 정규장 이용 권장.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">Made for Korean Investors 🇰🇷 · 2024</p>
+        </div>
+    </footer>
+
+    <script src="js/clock.js"></script>
+    <script src="js/accordion.js"></script>
+    <script src="js/daylight.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
